@@ -1,0 +1,22 @@
+# DevPulse EU/DE & JP E-Invoice Compliance Studio
+
+> 100% Client-Side EN/DE/JA E-Invoice Compliance Studio: XRechnung 3.0 & Peppol BIS 3.0 UBL/CII XML EN 16931 Auditor, German Leitweg-ID & USt-IdNr (DE+9) Check-Digit Validator, and Japan Qualified Invoice System (T+13 Digits & 10%/8% Rounding) Auditor. 100% browser-local EN/DE/JA execution with strict default-src 'none'; connect-src 'none' CSP.
+
+## Multilingual E-Invoice Compliance Entrypoints
+
+- [English Studio Home](https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/): Interactive EN/DE/JA compliance suite for Germany 2025-2026 XRechnung/EN 16931 & Japan Qualified Invoices.
+- [Deutsch (German E-Rechnung Home)](https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/de/): Deutscher XRechnung 3.0, Peppol BIS 3.0, Leitweg-ID & USt-IdNr (DE+9) Prüfer.
+- [日本語 (Japan Invoice System Home)](https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/ja/): 日本インボイス制度（T+13桁・10%/8%税率区分・税率毎1回端数処理）監査ツール。
+
+## Dedicated Zero-Upload Validators
+
+- [XRechnung 3.0 & Peppol BIS 3.0 EN 16931 XML/JSON Validator](https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/tools/xrechnung-en16931-validator/): Audit UBL 2.1 XML, UN/CEFACT CII XML, and EN 16931 JSON arithmetic totals (BR-CO-10/13/14/15/16) locally.
+- [German Leitweg-ID & USt-IdNr Check-Digit Validator](https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/tools/de-leitweg-ustid-validator/): Verify KoSIT Leitweg-ID (ISO 7064 Mod 97-10), USt-IdNr DE+9 (Mod 11,10), 11-digit Steuer-IdNr, and DE IBAN.
+- [Japan Qualified Invoice (T-Number & 10%/8%) Auditor](https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/tools/jp-qualified-invoice-auditor/): Verify NTA T+13 check digits, 10%/8% reduced-rate markers, and single-rounding-per-tax-rate compliance.
+
+## Companion Invoice, Tax & KYB Compliance Ecosystem
+
+- [Local CSV & Invoice Instant Auditor Pro ($19/$39)](https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro): 100% offline Chrome side-panel auditor for bulk supplier CSV invoices, payouts, duplicates, and formula-injection anomalies.
+- [JP & DE Freelance Tax & Invoice Tools](https://allengoldon.github.io/jp-de-freelance-tools/): Companion browser calculators for Japanese withholding tax, Denshi Chobo filenames, and German §19 UStG / MwSt.
+- [OFAC Sanctions & Trade Compliance KYB Radar MCP](https://apify.com/devpulse_labs/ofac-sanctions-kyb-radar-mcp): Screen cross-border B2B counterparties against US Treasury OFAC SDN & Trade.gov Consolidated Screening Lists.
+- [DevPulse All-Access B2B & MCP Bundle ($99/$149)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle): Complete source code across flagship B2B automation, DevSecOps KYB, GEO & MCP kits.

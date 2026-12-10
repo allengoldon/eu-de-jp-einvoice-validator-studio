@@ -1,0 +1,135 @@
+{
+  "site": {
+    "name": "DevPulse EU/DE & JP E-Invoice Compliance Studio",
+    "short_name": "E-Invoice Compliance Studio",
+    "tagline": "100% Client-Side EN/DE/JA E-Invoice Compliance Studio: XRechnung 3.0 & Peppol BIS 3.0 UBL/CII XML EN 16931 Auditor, German Leitweg-ID & USt-IdNr (DE+9) Check-Digit Validator, and Japan Qualified Invoice System (T+13 Digits & 10%/8% Rounding) Auditor",
+    "base_url": "https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio",
+    "repo_url": "https://github.com/allengoldon/eu-de-jp-einvoice-validator-studio",
+    "author": "DevPulse Labs",
+    "apify_publisher": "devpulse_labs",
+    "apify_profile_url": "https://apify.com/devpulse_labs",
+    "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'"
+  },
+  "featured_products": [
+    {
+      "id": "local-csv-invoice-auditor-pro",
+      "badge": "Chrome Pro · $19 / $39",
+      "title": "Local CSV & Invoice Instant Auditor Pro",
+      "description": "Audit bulk supplier CSV invoices, Shopify/Stripe payouts, VAT columns, duplicate rows, and formula-injection risks 100% offline in your browser side panel ($19 Personal / $39 Team launch tier).",
+      "url": "https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro",
+      "cta_label": "Get Invoice Auditor Pro ($19/$39) →",
+      "rel": "sponsored noopener noreferrer"
+    },
+    {
+      "id": "jp-de-freelance-tools",
+      "badge": "Free Companion Suite",
+      "title": "JP & DE Freelance Tax & Invoice Tools",
+      "description": "Companion trilingual calculators for Japanese withholding tax, Denshi Chobo compliant filenames, and German §19 UStG small-business / MwSt freelance invoicing.",
+      "url": "https://allengoldon.github.io/jp-de-freelance-tools/",
+      "cta_label": "Open JP & DE Tax Tools →",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "id": "ofac-sanctions-kyb-radar-mcp",
+      "badge": "Live Apify Actor & MCP",
+      "title": "OFAC Sanctions & Trade KYB Radar MCP",
+      "description": "Screen cross-border B2B vendors, suppliers, and counterparties against US Treasury OFAC SDN & Trade.gov Consolidated Screening Lists with deterministic KYB compliance briefs.",
+      "url": "https://apify.com/devpulse_labs/ofac-sanctions-kyb-radar-mcp",
+      "secondary_url": "https://github.com/allengoldon/ofac-sanctions-kyb-radar-mcp",
+      "secondary_label": "GitHub (uvx MCP) →",
+      "cta_label": "Run KYB Radar on Apify →",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "id": "devpulse-all-access-bundle",
+      "badge": "All-Access Bundle · $99 / $149",
+      "title": "DevPulse All-Access B2B & MCP Bundle",
+      "description": "Unlock full zero-dependency source code for OpsGuard, DevSecOps & Vendor KYB Evidence Pack, MCP Starter Kit, AI GEO Agency Kit, and 10 live Apify MCP bridges.",
+      "url": "https://havsoul.gumroad.com/l/devpulse-all-access-bundle",
+      "cta_label": "Get All-Access Bundle ($99/$149) →",
+      "rel": "sponsored noopener noreferrer"
+    },
+    {
+      "id": "marginledger-tools",
+      "badge": "Free Companion Suite",
+      "title": "MarginLedger Cross-Border Landed Cost Suite",
+      "description": "Calculate EU import VAT (19% DE), Japan 10% consumption tax, customs duty, dimensional weight, and FBA/Shopify unit margins offline in EN/JP/DE/ES.",
+      "url": "https://allengoldon.github.io/marginledger-tools/",
+      "cta_label": "Open MarginLedger Suite →",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "id": "devpulse-tools-hub",
+      "badge": "Ecosystem Portal",
+      "title": "DevPulse Zero-Upload Tools Hub",
+      "description": "Explore all 14 free privacy-first web suites, 22 zero-clone MCP server repos, and local-only Chrome Manifest V3 extensions.",
+      "url": "https://allengoldon.github.io/devpulse-tools/",
+      "cta_label": "Browse All 14 Live Suites →",
+      "rel": "noopener noreferrer"
+    }
+  ],
+  "tools": [
+    {
+      "slug": "xrechnung-en16931-validator",
+      "tab_id": "xrechnung",
+      "default_tab": "xrechnung",
+      "nav_label": "XRechnung & EN 16931",
+      "seo_title": "XRechnung 3.0 & Peppol BIS 3.0 UBL/CII XML EN 16931 Validator (Germany 2025-2026 E-Rechnung)",
+      "h1": "XRechnung 3.0, Peppol BIS 3.0 & EN 16931 XML/JSON Compliance Validator",
+      "description": "Validate Germany 2025-2026 B2B E-Rechnung UBL 2.1 XML, UN/CEFACT CII XML, and EN 16931 JSON offline: BR-CO-10/13/14/15/16 math totals, BT-10 Leitweg-ID, BT-31 USt-IdNr, and downloadable JSON/Markdown audit reports.",
+      "intro": "Paste or load XRechnung 3.0 UBL XML, Peppol BIS 3.0 XML, CII XML, or EN 16931 JSON to audit mandatory BT fields, tax subtotals, and arithmetic totals 100% locally in your browser."
+    },
+    {
+      "slug": "de-leitweg-ustid-validator",
+      "tab_id": "deids",
+      "default_tab": "deids",
+      "nav_label": "DE Leitweg-ID & USt-IdNr",
+      "seo_title": "German Leitweg-ID (Mod 97-10) & USt-IdNr (DE+9 Mod 11,10) Check-Digit Validator",
+      "h1": "German Leitweg-ID, USt-IdNr (DE+9), Steuer-IdNr & DE IBAN Check-Digit Validator",
+      "description": "Verify German KoSIT Leitweg-ID ISO 7064 Mod 97-10 check digits, BZSt USt-IdNr (DE + 9 digits) Mod 11,10 check digits, 11-digit Steuer-IdNr, and 22-char DE IBAN offline with connect-src 'none'.",
+      "intro": "Verify German B2G/B2B Leitweg-IDs, USt-IdNr (DE + 9 digits), 11-digit Steuer-IdNr, and DE IBAN check digits offline with step-by-step ISO 7064 modular math diagnostics."
+    },
+    {
+      "slug": "jp-qualified-invoice-auditor",
+      "tab_id": "jpinvoice",
+      "default_tab": "jpinvoice",
+      "nav_label": "JP T-Number & 10%/8%",
+      "seo_title": "Japan Qualified Invoice System (インボイス制度) T-Number & 10%/8% Rounding Auditor",
+      "h1": "Japan Qualified Invoice System (T + 13 Digits) & 10% / 8% Dual-Tax Rounding Auditor",
+      "description": "Verify Japan NTA T-Number (T + 13 digits corporate check digit), 10% standard & 8% reduced tax separation, and the single-rounding-per-tax-rate rule offline in EN/DE/JA.",
+      "intro": "Audit Japanese Qualified Invoices (適格請求書): verify T + 13-digit NTA check digits, separate 10% and 8% reduced-rate subtotals, catch per-line rounding drift, and export Markdown/JSON audit reports."
+    }
+  ],
+  "sister_sites": [
+    {
+      "name": "JP & DE Freelance Tax Tools",
+      "url": "https://allengoldon.github.io/jp-de-freelance-tools/",
+      "summary": "Zero-upload Japanese Qualified Invoice / Denshi Chobo filenames & German §19 UStG / MwSt freelance calculators."
+    },
+    {
+      "name": "MarginLedger Cross-Border Suite",
+      "url": "https://allengoldon.github.io/marginledger-tools/",
+      "summary": "Multilingual (EN/JP/DE/ES) import VAT, customs duty, dimensional weight & FBA/Shopify unit margin calculators."
+    },
+    {
+      "name": "DevPulse Tools Hub",
+      "url": "https://allengoldon.github.io/devpulse-tools/",
+      "summary": "Ecosystem portal for all 14 free zero-upload web suites, 22 MCP server repos, and Chrome MV3 productivity extensions."
+    },
+    {
+      "name": "DevPulse LLM FinOps Studio",
+      "url": "https://allengoldon.github.io/llm-pricing-finops-calculator/",
+      "summary": "Zero-upload 14-model LLM token cost comparator, prompt caching & 50% batch ROI simulator, and 10K-10M RAG TCO estimator."
+    },
+    {
+      "name": "DevPulse JSON Schema & Zod Studio",
+      "url": "https://allengoldon.github.io/json-schema-zod-studio/",
+      "summary": "Zero-upload JSON & YAML to JSON Schema Draft-2020-12, TypeScript, Zod, Pydantic v2 & TOON token-compactness studio."
+    },
+    {
+      "name": "DevPulse CSP & Security Headers Studio",
+      "url": "https://allengoldon.github.io/csp-security-headers-studio/",
+      "summary": "Zero-upload CSP builder & linter, HTTP security header A+-F grader, RFC 9116 security.txt & 14-bot AI robots.txt studio."
+    }
+  ]
+}

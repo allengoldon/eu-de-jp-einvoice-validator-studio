@@ -1,0 +1,17 @@
+{
+  "name": "DevPulse EU/DE & JP E-Invoice Compliance Studio",
+  "short_name": "E-Invoice Compliance Studio",
+  "description": "100% Client-Side EN/DE/JA E-Invoice Compliance Studio: XRechnung 3.0 & Peppol BIS 3.0 UBL/CII XML EN 16931 Auditor, German Leitweg-ID & USt-IdNr (DE+9) Check-Digit Validator, and Japan Qualified Invoice System (T+13 Digits & 10%/8% Rounding) Auditor",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

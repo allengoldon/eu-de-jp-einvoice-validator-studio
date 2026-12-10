@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;">
+  <title>Japan Qualified Invoice System (インボイス制度) T-Number &amp; 10%/8% Rounding Auditor — E-Invoice Compliance Studio</title>
+  <meta name="description" content="Verify Japan NTA T-Number (T + 13 digits corporate check digit), 10% standard &amp; 8% reduced tax separation, and the single-rounding-per-tax-rate rule offline in EN/DE/JA.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/tools/jp-qualified-invoice-auditor/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Japan Qualified Invoice System (インボイス制度) T-Number & 10%/8% Rounding Auditor", "url": "https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/tools/jp-qualified-invoice-auditor/", "inLanguage": ["en", "de", "ja"], "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "description": "Verify Japan NTA T-Number (T + 13 digits corporate check digit), 10% standard & 8% reduced tax separation, and the single-rounding-per-tax-rate rule offline in EN/DE/JA.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body data-tool-page="jpinvoice">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../../" class="brand">
+        <img src="../../assets/icon.svg" alt="DevPulse EU/DE and JP E-Invoice Compliance Studio icon">
+        <span>E-Invoice Compliance Studio</span>
+        <span class="brand-badge">connect-src 'none'</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../../">EN</a>
+        <a href="../../de/">DE</a>
+        <a href="../../ja/">JA</a>
+        <a href="../xrechnung-en16931-validator/">XRechnung</a>
+        <a href="../de-leitweg-ustid-validator/">Leitweg &amp; USt-IdNr</a>
+        <a href="./" class="active">JP T-Number</a>
+        <a href="../../about/">About</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../contact/">Contact</a>
+        <div class="lang-switcher" role="group" aria-label="UI Language Switcher">
+          <button id="langBtnEn" class="lang-btn active" type="button">EN</button>
+          <button id="langBtnDe" class="lang-btn" type="button">DE</button>
+          <button id="langBtnJa" class="lang-btn" type="button">日本語</button>
+        </div>
+        <button id="themeToggleBtn" class="btn btn-sm" type="button">Dark Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+  <section class="hero">
+    <h1>Japan Qualified Invoice System (T + 13 Digits) &amp; 10% / 8% Dual-Tax Rounding Auditor</h1>
+    <p>Audit Japanese Qualified Invoices (適格請求書): verify T + 13-digit NTA check digits, separate 10% and 8% reduced-rate subtotals, catch per-line rounding drift, and export Markdown/JSON audit reports.</p>
+  </section>
+  <section id="einvoiceWorkbench" class="card" data-default-tab="jpinvoice" aria-label="Interactive EN/DE/JA XRechnung, EN 16931, German Tax ID and Japan Qualified Invoice Studio">
+    <div class="mode-tabs" role="tablist" aria-label="E-Invoice Compliance Modules">
+      <button id="modeTabXrechnung" class="btn active" type="button">1. XRechnung / EN 16931 XML &amp; JSON</button>
+      <button id="modeTabDeIds" class="btn" type="button">2. DE Leitweg-ID &amp; USt-IdNr (DE+9)</button>
+      <button id="modeTabJpInvoice" class="btn" type="button">3. JP T-Number &amp; 10%/8% Auditor</button>
+    </div>
+
+    <!-- Panel 1: XRechnung / Peppol BIS 3.0 / EN 16931 XML & JSON -->
+    <div id="panelXrechnung">
+      <div class="toolbar-row">
+        <div class="btn-group" role="group" aria-label="XRechnung Sample Presets">
+          <span class="muted-small">Presets:</span>
+          <button id="xrPresetValidBtn" class="btn btn-sm" type="button">Valid XRechnung 3.0 (UBL)</button>
+          <button id="xrPresetPeppolBtn" class="btn btn-sm" type="button">Valid Peppol BIS 3.0</button>
+          <button id="xrPresetCiiBtn" class="btn btn-sm" type="button">Valid ZUGFeRD / CII</button>
+          <button id="xrPresetBrokenBtn" class="btn btn-sm" type="button">Broken XRechnung (Errors)</button>
+        </div>
+        <div class="btn-group">
+          <label class="btn btn-sm" for="xrFileInput">Load Local XML/JSON</label>
+          <input id="xrFileInput" class="hidden" type="file" accept=".xml,.json,text/xml,application/json">
+          <button id="xrRunBtn" class="btn btn-primary btn-sm" type="button">Run Compliance Audit</button>
+        </div>
+      </div>
+
+      <div class="check-row">
+        <label><input id="xrStrictToggle" type="checkbox" checked> Strict XRechnung DE Mode (require BT-10 BuyerReference &amp; German USt-IdNr / Leitweg-ID checks)</label>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div id="xrStatusLabel" class="kpi-label">Compliance Status</div>
+          <div id="xrStatusValue" class="kpi-value kpi-success">PASS</div>
+          <div id="xrStatusSub" class="kpi-sub">XRechnung 3.0</div>
+        </div>
+        <div class="kpi-box">
+          <div id="xrScoreLabel" class="kpi-label">EN 16931 Score</div>
+          <div id="xrScoreValue" class="kpi-value kpi-accent">100 / 100</div>
+          <div id="xrScoreSub" class="kpi-sub">BR-CO math verified</div>
+        </div>
+        <div class="kpi-box">
+          <div id="xrLineSumLabel" class="kpi-label">Line Items Net Sum</div>
+          <div id="xrLineSumValue" class="kpi-value kpi-info">0.00 EUR</div>
+          <div id="xrLineSumSub" class="kpi-sub">BG-25 lines</div>
+        </div>
+        <div class="kpi-box">
+          <div id="xrPayableLabel" class="kpi-label">Payable Amount</div>
+          <div id="xrPayableValue" class="kpi-value kpi-accent">0.00 EUR</div>
+          <div id="xrPayableSub" class="kpi-sub">BT-115 total</div>
+        </div>
+      </div>
+
+      <div class="workbench-grid mt-sm">
+        <div class="editor-pane">
+          <div class="editor-header">
+            <label class="editor-label" for="xrXmlInput">UBL 2.1 XML / UN/CEFACT CII XML / EN 16931 JSON (Zero-Upload)</label>
+          </div>
+          <textarea id="xrXmlInput" class="code-textarea" spellcheck="false" placeholder="Paste XRechnung UBL XML, CII XML, or EN 16931 JSON here..."></textarea>
+        </div>
+        <div class="editor-pane">
+          <div class="editor-header">
+            <span class="editor-label">Audit Report Export</span>
+            <div class="btn-group">
+              <button id="xrModeMdBtn" class="btn btn-sm active" type="button">Markdown Brief</button>
+              <button id="xrModeJsonBtn" class="btn btn-sm" type="button">JSON Audit</button>
+              <button id="xrCopyBtn" class="btn btn-sm" type="button">Copy</button>
+              <button id="xrDownloadBtn" class="btn btn-primary btn-sm" type="button">Download</button>
+            </div>
+          </div>
+          <textarea id="xrReportArea" class="code-textarea output-area" readonly spellcheck="false" aria-label="XRechnung Audit Report Output"></textarea>
+        </div>
+      </div>
+
+      <div class="table-wrap mt-md">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rule ID</th>
+              <th>EN 16931 / DE Rule</th>
+              <th>Status</th>
+              <th>Diagnostic Detail</th>
+            </tr>
+          </thead>
+          <tbody id="xrChecksBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Panel 2: DE Leitweg-ID & USt-IdNr Check-Digit Validator -->
+    <div id="panelDeIds" class="hidden">
+      <div class="toolbar-row">
+        <div class="btn-group">
+          <button id="dePresetValidBtn" class="btn btn-sm" type="button">Load Valid DE Sample</button>
+          <button id="dePresetInvalidBtn" class="btn btn-sm" type="button">Load Invalid Check-Digits</button>
+        </div>
+        <button id="deRunBtn" class="btn btn-primary btn-sm" type="button">Verify German Identifiers</button>
+      </div>
+
+      <div class="directive-grid">
+        <div class="field-group">
+          <label for="deLeitwegInput">Leitweg-ID (KoSIT Mod 97-10)</label>
+          <input id="deLeitwegInput" class="text-input mono" type="text" value="04011000-1234512345-06">
+        </div>
+        <div class="field-group">
+          <label for="deUstInput">USt-IdNr (DE + 9 Digits · Mod 11,10)</label>
+          <input id="deUstInput" class="text-input mono" type="text" value="DE298451230">
+        </div>
+        <div class="field-group">
+          <label for="deSteuerInput">Steuer-IdNr (11 Digits · §139b AO)</label>
+          <input id="deSteuerInput" class="text-input mono" type="text" value="86095742719">
+        </div>
+        <div class="field-group">
+          <label for="deIbanInput">German IBAN (22 Chars · Mod 97)</label>
+          <input id="deIbanInput" class="text-input mono" type="text" value="DE89370400440532013000">
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div id="deLeitwegLabel" class="kpi-label">Leitweg-ID (Mod 97-10)</div>
+          <div id="deLeitwegValue" class="kpi-value kpi-success">VALID</div>
+          <div id="deLeitwegSub" class="kpi-sub">Bremen</div>
+        </div>
+        <div class="kpi-box">
+          <div id="deUstLabel" class="kpi-label">USt-IdNr (DE + 9)</div>
+          <div id="deUstValue" class="kpi-value kpi-success">VALID</div>
+          <div id="deUstSub" class="kpi-sub">Mod 11,10</div>
+        </div>
+        <div class="kpi-box">
+          <div id="deSteuerLabel" class="kpi-label">Steuer-IdNr (11 Digits)</div>
+          <div id="deSteuerValue" class="kpi-value kpi-success">VALID</div>
+          <div id="deSteuerSub" class="kpi-sub">§139b AO</div>
+        </div>
+        <div class="kpi-box">
+          <div id="deIbanLabel" class="kpi-label">DE IBAN (Mod 97)</div>
+          <div id="deIbanValue" class="kpi-value kpi-success">VALID</div>
+          <div id="deIbanSub" class="kpi-sub">BLZ verified</div>
+        </div>
+      </div>
+
+      <div class="table-wrap mt-sm">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Check ID</th>
+              <th>Identifier Standard</th>
+              <th>Status</th>
+              <th>Check-Digit Math Diagnostic</th>
+            </tr>
+          </thead>
+          <tbody id="deChecksBody"></tbody>
+        </table>
+      </div>
+
+      <div class="editor-pane mt-md">
+        <div class="editor-header">
+          <span class="editor-label">German Tax &amp; Routing Dossier Export</span>
+          <div class="btn-group">
+            <button id="deModeMdBtn" class="btn btn-sm active" type="button">Markdown Brief</button>
+            <button id="deModeJsonBtn" class="btn btn-sm" type="button">JSON Report</button>
+            <button id="deCopyBtn" class="btn btn-sm" type="button">Copy</button>
+            <button id="deDownloadBtn" class="btn btn-primary btn-sm" type="button">Download</button>
+          </div>
+        </div>
+        <textarea id="deReportArea" class="code-textarea compact output-area" readonly spellcheck="false" aria-label="German Tax ID Verification Output"></textarea>
+      </div>
+    </div>
+
+    <!-- Panel 3: Japan Qualified Invoice System (インボイス制度) -->
+    <div id="panelJpInvoice" class="hidden">
+      <div class="toolbar-row">
+        <div class="btn-group">
+          <span class="muted-small">JP Presets:</span>
+          <button id="jpPresetValidBtn" class="btn btn-sm" type="button">Valid B2B (10% + 8% ※)</button>
+          <button id="jpPresetRetailBtn" class="btn btn-sm" type="button">Tax-Included Simplified (適格簡易)</button>
+          <button id="jpPresetBrokenBtn" class="btn btn-sm" type="button">Non-Compliant (Per-Line Drift)</button>
+        </div>
+        <button id="jpRunBtn" class="btn btn-primary btn-sm" type="button">Audit JP Qualified Invoice</button>
+      </div>
+
+      <div id="jpErrorAlert" class="error-alert hidden" role="alert"></div>
+
+      <div class="directive-grid">
+        <div class="field-group">
+          <label for="jpTnumInput">Registration T-Number (T + 13 Digits)</label>
+          <input id="jpTnumInput" class="text-input mono" type="text" value="T3100001234567">
+        </div>
+        <div class="field-group">
+          <label for="jpIssuerInput">Issuer Name (発行事業者名)</label>
+          <input id="jpIssuerInput" class="text-input" type="text" value="Tokyo Cloud Solutions KK">
+        </div>
+        <div class="field-group">
+          <label for="jpRecipientInput">Recipient Name (交付先事業者名)</label>
+          <input id="jpRecipientInput" class="text-input" type="text" value="Kansai Manufacturing Co., Ltd.">
+        </div>
+        <div class="field-group">
+          <label for="jpDateInput">Transaction Date (取引年月日)</label>
+          <input id="jpDateInput" class="text-input mono" type="text" value="2026-12-10">
+        </div>
+        <div class="field-group">
+          <label for="jpTaxModeSelect">Tax Calculation Mode</label>
+          <select id="jpTaxModeSelect" class="select-input">
+            <option value="excluded" selected>Tax-Excluded (税抜単価 · ×10% / ×8%)</option>
+            <option value="included">Tax-Included (税込単価 · ×10/110 / ×8/108)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="jpRoundingSelect">NTA Rounding Method (1x per rate)</label>
+          <select id="jpRoundingSelect" class="select-input">
+            <option value="floor" selected>Floor (切捨て)</option>
+            <option value="round">Half-Up (四捨五入)</option>
+            <option value="ceil">Ceiling (切上げ)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="jpSub10Input">Declared 10% Base (JPY)</label>
+          <input id="jpSub10Input" class="text-input mono" type="number">
+        </div>
+        <div class="field-group">
+          <label for="jpTax10Input">Declared 10% Tax (JPY)</label>
+          <input id="jpTax10Input" class="text-input mono" type="number">
+        </div>
+        <div class="field-group">
+          <label for="jpSub8Input">Declared 8% Reduced Base (JPY)</label>
+          <input id="jpSub8Input" class="text-input mono" type="number">
+        </div>
+        <div class="field-group">
+          <label for="jpTax8Input">Declared 8% Tax (JPY)</label>
+          <input id="jpTax8Input" class="text-input mono" type="number">
+        </div>
+        <div class="field-group">
+          <label for="jpGrandInput">Declared Grand Total (JPY)</label>
+          <input id="jpGrandInput" class="text-input mono" type="number">
+        </div>
+      </div>
+
+      <div class="check-row">
+        <label><input id="jpSimplifiedToggle" type="checkbox"> Simplified Qualified Invoice (適格簡易請求書 · Retail/Restaurant recipient exempt)</label>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div id="jpStatusLabel" class="kpi-label">JP Invoice Status</div>
+          <div id="jpStatusValue" class="kpi-value kpi-success">PASS</div>
+          <div id="jpStatusSub" class="kpi-sub">Grand Total</div>
+        </div>
+        <div class="kpi-box">
+          <div id="jpTnumLabel" class="kpi-label">T-Number (T + 13)</div>
+          <div id="jpTnumValue" class="kpi-value kpi-success">VALID</div>
+          <div id="jpTnumSub" class="kpi-sub">NTA check digit</div>
+        </div>
+        <div class="kpi-box">
+          <div id="jpTax10Label" class="kpi-label">10% Tax (1x Rounding)</div>
+          <div id="jpTax10Value" class="kpi-value kpi-info">¥0</div>
+          <div id="jpTax10Sub" class="kpi-sub">Base ¥0</div>
+        </div>
+        <div class="kpi-box">
+          <div id="jpTax8Label" class="kpi-label">8% Reduced Tax (1x)</div>
+          <div id="jpTax8Value" class="kpi-value kpi-accent">¥0</div>
+          <div id="jpTax8Sub" class="kpi-sub">Base ¥0</div>
+        </div>
+      </div>
+
+      <div class="workbench-grid mt-sm">
+        <div class="editor-pane">
+          <div class="editor-header">
+            <label class="editor-label" for="jpItemsInput">Line Items JSON (10% Standard &amp; 8% Reduced ※)</label>
+          </div>
+          <textarea id="jpItemsInput" class="code-textarea compact" spellcheck="false"></textarea>
+        </div>
+        <div class="editor-pane">
+          <div class="editor-header">
+            <span class="editor-label">Japan Invoice Audit Report</span>
+            <div class="btn-group">
+              <button id="jpModeMdBtn" class="btn btn-sm active" type="button">Markdown Brief</button>
+              <button id="jpModeJsonBtn" class="btn btn-sm" type="button">JSON Audit</button>
+              <button id="jpCopyBtn" class="btn btn-sm" type="button">Copy</button>
+              <button id="jpDownloadBtn" class="btn btn-primary btn-sm" type="button">Download</button>
+            </div>
+          </div>
+          <textarea id="jpReportArea" class="code-textarea compact output-area" readonly spellcheck="false" aria-label="Japan Qualified Invoice Audit Report"></textarea>
+        </div>
+      </div>
+
+      <div class="table-wrap mt-md">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rule ID</th>
+              <th>NTA インボイス制度 Requirement</th>
+              <th>Status</th>
+              <th>Verification Detail</th>
+            </tr>
+          </thead>
+          <tbody id="jpChecksBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section aria-label="Invoice Auditing, Tax Companions and KYB Tooling">
+    <h2 class="section-heading">Scale Your EU/DE &amp; Japan Invoice Compliance Stack</h2>
+    <div class="grid-3">
+      <article class="card cta-card">
+        <div>
+          <span class="badge badge-accent">Chrome Pro · $19 / $39</span>
+          <h3 class="mt-xs">Local CSV &amp; Invoice Instant Auditor Pro</h3>
+          <p class="mt-xs">Audit bulk supplier CSV invoices, Shopify/Stripe payouts, VAT columns, duplicate rows, and formula-injection risks 100% offline in your browser side panel ($19 Personal / $39 Team launch tier).</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary btn-sm" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">Get Invoice Auditor Pro ($19/$39) →</a>
+        </div>
+      </article>
+      <article class="card cta-card">
+        <div>
+          <span class="badge badge-accent">Free Companion Suite</span>
+          <h3 class="mt-xs">JP &amp; DE Freelance Tax &amp; Invoice Tools</h3>
+          <p class="mt-xs">Companion trilingual calculators for Japanese withholding tax, Denshi Chobo compliant filenames, and German §19 UStG small-business / MwSt freelance invoicing.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary btn-sm" href="https://allengoldon.github.io/jp-de-freelance-tools/" target="_blank" rel="noopener noreferrer">Open JP &amp; DE Tax Tools →</a>
+        </div>
+      </article>
+      <article class="card cta-card">
+        <div>
+          <span class="badge badge-accent">Live Apify Actor &amp; MCP</span>
+          <h3 class="mt-xs">OFAC Sanctions &amp; Trade KYB Radar MCP</h3>
+          <p class="mt-xs">Screen cross-border B2B vendors, suppliers, and counterparties against US Treasury OFAC SDN &amp; Trade.gov Consolidated Screening Lists with deterministic KYB compliance briefs.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary btn-sm" href="https://apify.com/devpulse_labs/ofac-sanctions-kyb-radar-mcp" target="_blank" rel="noopener noreferrer">Run KYB Radar on Apify →</a> <a class="btn btn-sm" href="https://github.com/allengoldon/ofac-sanctions-kyb-radar-mcp" target="_blank" rel="noopener noreferrer">GitHub (uvx MCP) →</a>
+        </div>
+      </article>
+      <article class="card cta-card">
+        <div>
+          <span class="badge badge-accent">All-Access Bundle · $99 / $149</span>
+          <h3 class="mt-xs">DevPulse All-Access B2B &amp; MCP Bundle</h3>
+          <p class="mt-xs">Unlock full zero-dependency source code for OpsGuard, DevSecOps &amp; Vendor KYB Evidence Pack, MCP Starter Kit, AI GEO Agency Kit, and 10 live Apify MCP bridges.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">Get All-Access Bundle ($99/$149) →</a>
+        </div>
+      </article>
+      <article class="card cta-card">
+        <div>
+          <span class="badge badge-accent">Free Companion Suite</span>
+          <h3 class="mt-xs">MarginLedger Cross-Border Landed Cost Suite</h3>
+          <p class="mt-xs">Calculate EU import VAT (19% DE), Japan 10% consumption tax, customs duty, dimensional weight, and FBA/Shopify unit margins offline in EN/JP/DE/ES.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary btn-sm" href="https://allengoldon.github.io/marginledger-tools/" target="_blank" rel="noopener noreferrer">Open MarginLedger Suite →</a>
+        </div>
+      </article>
+      <article class="card cta-card">
+        <div>
+          <span class="badge badge-accent">Ecosystem Portal</span>
+          <h3 class="mt-xs">DevPulse Zero-Upload Tools Hub</h3>
+          <p class="mt-xs">Explore all 14 free privacy-first web suites, 22 zero-clone MCP server repos, and local-only Chrome Manifest V3 extensions.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary btn-sm" href="https://allengoldon.github.io/devpulse-tools/" target="_blank" rel="noopener noreferrer">Browse All 14 Live Suites →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="card" aria-label="2025-2026 Germany E-Rechnung & Japan Invoice Reference">
+    <h2 class="pane-title">Germany 2025–2026 E-Rechnung &amp; Japan Qualified Invoice System Reference</h2>
+    <div class="table-wrap mt-sm">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Jurisdiction / Standard</th>
+            <th>Mandatory Rule / Formula</th>
+            <th>What This Studio Verifies Locally</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Germany B2B E-Rechnung (2025–2026)</strong></td>
+            <td>EN 16931 / XRechnung 3.0 UBL &amp; CII / Peppol BIS 3.0</td>
+            <td>Validates <code>BT-1/2/3/5/10/24/31</code>, <code>BR-CO-10/13/14/15/16</code> totals, and VAT category subtotals with zero file uploads.</td>
+          </tr>
+          <tr>
+            <td><strong>KoSIT Leitweg-ID &amp; BZSt USt-IdNr</strong></td>
+            <td>ISO/IEC 7064 Mod 97-10 &amp; Mod 11, 10</td>
+            <td>Verifies B2G/B2B Leitweg-ID check digits, Bundesland prefix, <code>DE</code> + 9-digit USt-IdNr, 11-digit Steuer-IdNr, and 22-char DE IBAN.</td>
+          </tr>
+          <tr>
+            <td><strong>Japan インボイス制度 (NTA)</strong></td>
+            <td><code>T</code> + 13 digits (<code>9 - (∑ Pₙ·Qₙ mod 9)</code>) &amp; 1x per-rate rounding</td>
+            <td>Verifies NTA check digit, 10% standard vs 8% reduced (<code>※</code>) separation, and catches illegal per-line tax rounding drift.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Built by <strong>DevPulse Labs</strong> · Strict CSP <code>default-src 'none'; connect-src 'none'</code> · Zero uploads, zero tracking.</span>
+      <div class="btn-group">
+        <a href="../../privacy/">Zero-Upload Privacy</a>
+        <a href="https://allengoldon.github.io/jp-de-freelance-tools/" target="_blank" rel="noopener noreferrer">JP &amp; DE Tax Tools</a>
+        <a href="https://apify.com/devpulse_labs/ofac-sanctions-kyb-radar-mcp" target="_blank" rel="noopener noreferrer">OFAC KYB Radar MCP</a>
+        <a href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">Invoice Auditor Pro ($19/$39)</a>
+        <a href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">All-Access ($99/$149)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastMsg" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="../../assets/einvoice-engine.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>
