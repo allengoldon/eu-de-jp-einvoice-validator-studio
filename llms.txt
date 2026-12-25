@@ -14,9 +14,18 @@
 - [German Leitweg-ID & USt-IdNr Check-Digit Validator](https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/tools/de-leitweg-ustid-validator/): Verify KoSIT Leitweg-ID (ISO 7064 Mod 97-10), USt-IdNr DE+9 (Mod 11,10), 11-digit Steuer-IdNr, and DE IBAN.
 - [Japan Qualified Invoice (T-Number & 10%/8%) Auditor](https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/tools/jp-qualified-invoice-auditor/): Verify NTA T+13 check digits, 10%/8% reduced-rate markers, and single-rounding-per-tax-rate compliance.
 
+## Native EN / DE / JA Implementation Guides & White-Label Previews
+
+- [DE: E-Rechnungspflicht 2025-2026 (EN 16931 / XRechnung 3.0) Offline-Validator Guide](https://allengoldon.github.io/guides/de-xrechnung-en16931-offline-validator.html): Native German technical playbook for Leitweg-ID Mod 97-10, USt-IdNr Mod 11,10 & EN 16931 cent arithmetic.
+- [JA: インボイス制度（T+13桁）・消費税端数処理＆経理CSV監査ガイド](https://allengoldon.github.io/guides/ja-invoice-t-number-offline-audit.html): Native Japanese implementation guide for NTA T-number check digits, 10%/8% single-rounding & CSV formula-injection defense.
+- [EN: Germany XRechnung EN 16931 & Japan Qualified Invoice Guide](https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html): English technical compliance reference.
+- [Printable White-Label E-Invoice Audit Ledger Preview](https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html): Live Print-to-PDF batch compliance report sample.
+- [Local CSV & Invoice Auditor Sandbox](https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html): Zero-upload browser CSV duplicate & formula-injection sandbox.
+
 ## Companion Invoice, Tax & KYB Compliance Ecosystem
 
-- [Local CSV & Invoice Instant Auditor Pro ($29/$79)](https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro): 100% offline Chrome side-panel auditor for bulk supplier CSV invoices, payouts, duplicates, and formula-injection anomalies.
-- [JP & DE Freelance Tax & Invoice Tools](https://allengoldon.github.io/jp-de-freelance-tools/): Companion browser calculators for Japanese withholding tax, Denshi Chobo filenames, and German §19 UStG / MwSt.
+- [EU XRechnung EN 16931 & Japan Qualified Invoice Kit ($39 Solo / $79 Team)](https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack): Batch Python 3.9+ CLI & EN/DE/JA white-label HTML/PDF dossiers.
+- [Local CSV & Invoice Instant Auditor Pro ($29 Pro / $79 Team)](https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro): 100% offline Chrome side-panel auditor for bulk supplier CSV invoices, payouts, duplicates, and formula-injection anomalies.
+- [JP & DE Freelance Tax & Invoice Tools](https://allengoldon.github.io/jp-de-freelance-tools/): Companion EN/JA/DE browser calculators (/de/ & /ja/) for Japanese withholding tax, Denshi Chobo filenames, and German §19 UStG / MwSt.
 - [OFAC Sanctions & Trade Compliance KYB Radar MCP](https://apify.com/devpulse_labs/ofac-sanctions-kyb-radar-mcp): Screen cross-border B2B counterparties against US Treasury OFAC SDN & Trade.gov Consolidated Screening Lists.
-- [DevPulse All-Access B2B & MCP Bundle ($99/$149)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle): Complete source code across flagship B2B automation, DevSecOps KYB, GEO & MCP kits.
+- [DevPulse All-Access B2B & MCP Bundle ($99 Solo / $149 Agency)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle): Complete source code across flagship B2B automation, DevSecOps KYB, GEO & MCP kits.

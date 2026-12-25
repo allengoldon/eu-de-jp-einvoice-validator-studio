@@ -537,8 +537,10 @@ def render_shell(
       <div class="dp-wl-actions">
         <a class="dp-wl-btn dp-wl-btn-primary" href="https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html" target="_blank" rel="noopener noreferrer">Preview Live E-Invoice Audit Ledger</a>
         <a class="dp-wl-btn" href="https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack" target="_blank" rel="noopener noreferrer">EU XRechnung &amp; JP E-Invoice Kit ($39 / $79)</a>
+        <a class="dp-wl-btn" href="https://allengoldon.github.io/guides/de-xrechnung-en16931-offline-validator.html" target="_blank" rel="noopener noreferrer">DE: XRechnung EN 16931 Handbuch</a>
+        <a class="dp-wl-btn" href="https://allengoldon.github.io/guides/ja-invoice-t-number-offline-audit.html" target="_blank" rel="noopener noreferrer">JA: インボイス T番号＆CSV 監査ガイド</a>
+        <a class="dp-wl-btn" href="https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html" target="_blank" rel="noopener noreferrer">EN Playbook</a>
         <a class="dp-wl-btn" href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html" target="_blank" rel="noopener noreferrer">Try Live CSV Invoice Sandbox</a>
-        <a class="dp-wl-btn" href="https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html" target="_blank" rel="noopener noreferrer">DE / JP E-Invoice Playbook</a>
         <a class="dp-wl-btn" href="https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff" target="_blank" rel="noopener noreferrer">Free Chrome CSV &amp; Invoice Auditor</a>
         <a class="dp-wl-btn" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="noopener noreferrer">All-Access Bundle ($99 / $149)</a>
       </div>
@@ -574,6 +576,8 @@ def build_home_body(cfg: dict[str, Any], locale: str = "en") -> str:
     <div class="privacy-banner">
       <span><strong>Zero-Upload-Garantie:</strong> Strikte CSP <code>default-src 'none'; connect-src 'none'</code>. Keine XML-Rechnungsdaten oder Steuernummern verlassen Ihr Gerät.</span>
       <div class="btn-group">
+        <a class="btn btn-sm" href="https://allengoldon.github.io/guides/de-xrechnung-en16931-offline-validator.html" target="_blank" rel="noopener noreferrer">DE XRechnung-Handbuch →</a>
+        <a class="btn btn-sm" href="https://allengoldon.github.io/jp-de-freelance-tools/de/" target="_blank" rel="noopener noreferrer">DE §19 UStG / MwSt Rechner →</a>
         <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">CSV Invoice Auditor Pro ($29/$79) →</a>
         <a class="btn btn-primary btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">All-Access Bundle ($99/$149) →</a>
       </div>
@@ -586,6 +590,8 @@ def build_home_body(cfg: dict[str, Any], locale: str = "en") -> str:
     <div class="privacy-banner">
       <span><strong>完全ゼロアップロード保証：</strong> 厳格なCSP <code>default-src 'none'; connect-src 'none'</code> により請求書XML・JSON・登録番号は外部サーバーへ一切送信されません。</span>
       <div class="btn-group">
+        <a class="btn btn-sm" href="https://allengoldon.github.io/guides/ja-invoice-t-number-offline-audit.html" target="_blank" rel="noopener noreferrer">JA インボイス技術ガイド →</a>
+        <a class="btn btn-sm" href="https://allengoldon.github.io/jp-de-freelance-tools/ja/" target="_blank" rel="noopener noreferrer">日本フリーランス税金ツール →</a>
         <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">CSV Invoice Auditor Pro ($29/$79) →</a>
         <a class="btn btn-primary btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">All-Access Bundle ($99/$149) →</a>
       </div>
@@ -598,6 +604,8 @@ def build_home_body(cfg: dict[str, Any], locale: str = "en") -> str:
     <div class="privacy-banner">
       <span><strong>Zero-Upload Compliance Guarantee:</strong> Enforced by <code>default-src 'none'; connect-src 'none'</code>. Confidential supplier invoices, tax IDs, and XML payloads never leave your browser tab.</span>
       <div class="btn-group">
+        <a class="btn btn-sm" href="https://allengoldon.github.io/guides/de-xrechnung-en16931-offline-validator.html" target="_blank" rel="noopener noreferrer">DE Guide →</a>
+        <a class="btn btn-sm" href="https://allengoldon.github.io/guides/ja-invoice-t-number-offline-audit.html" target="_blank" rel="noopener noreferrer">JA ガイド →</a>
         <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">Invoice Auditor Pro ($29/$79) →</a>
         <a class="btn btn-primary btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">All-Access Bundle ($99/$149) →</a>
       </div>
@@ -898,7 +906,10 @@ def build_site(project_root: Path = PROJECT_ROOT) -> dict[str, Any]:
         ),
     )
 
-    sitemap_entries = "\n".join(f"  <url><loc>{html.escape(u)}</loc></url>" for u in sitemap_urls)
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    sitemap_entries = "\n".join(
+        f"  <url><loc>{html.escape(u)}</loc><lastmod>{today}</lastmod></url>" for u in sitemap_urls
+    )
     write_text(
         dist / "sitemap.xml",
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -915,6 +926,10 @@ def build_site(project_root: Path = PROJECT_ROOT) -> dict[str, Any]:
         "User-agent: ChatGPT-User\nAllow: /\n\n"
         "User-agent: PerplexityBot\nAllow: /\n\n"
         "User-agent: Claude-SearchBot\nAllow: /\n\n"
+        "User-agent: Claude-Web\nAllow: /\n\n"
+        "User-agent: Google-Extended\nAllow: /\n\n"
+        "User-agent: GPTBot\nAllow: /\n\n"
+        "User-agent: ClaudeBot\nAllow: /\n\n"
         f"Sitemap: {base_url}/sitemap.xml\n"
     )
     write_text(dist / "robots.txt", robots_content)
@@ -930,11 +945,18 @@ def build_site(project_root: Path = PROJECT_ROOT) -> dict[str, Any]:
         f"- [XRechnung 3.0 & Peppol BIS 3.0 EN 16931 XML/JSON Validator]({base_url}/tools/xrechnung-en16931-validator/): Audit UBL 2.1 XML, UN/CEFACT CII XML, and EN 16931 JSON arithmetic totals (BR-CO-10/13/14/15/16) locally.\n"
         f"- [German Leitweg-ID & USt-IdNr Check-Digit Validator]({base_url}/tools/de-leitweg-ustid-validator/): Verify KoSIT Leitweg-ID (ISO 7064 Mod 97-10), USt-IdNr DE+9 (Mod 11,10), 11-digit Steuer-IdNr, and DE IBAN.\n"
         f"- [Japan Qualified Invoice (T-Number & 10%/8%) Auditor]({base_url}/tools/jp-qualified-invoice-auditor/): Verify NTA T+13 check digits, 10%/8% reduced-rate markers, and single-rounding-per-tax-rate compliance.\n\n"
+        "## Native EN / DE / JA Implementation Guides & White-Label Previews\n\n"
+        "- [DE: E-Rechnungspflicht 2025-2026 (EN 16931 / XRechnung 3.0) Offline-Validator Guide](https://allengoldon.github.io/guides/de-xrechnung-en16931-offline-validator.html): Native German technical playbook for Leitweg-ID Mod 97-10, USt-IdNr Mod 11,10 & EN 16931 cent arithmetic.\n"
+        "- [JA: インボイス制度（T+13桁）・消費税端数処理＆経理CSV監査ガイド](https://allengoldon.github.io/guides/ja-invoice-t-number-offline-audit.html): Native Japanese implementation guide for NTA T-number check digits, 10%/8% single-rounding & CSV formula-injection defense.\n"
+        "- [EN: Germany XRechnung EN 16931 & Japan Qualified Invoice Guide](https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html): English technical compliance reference.\n"
+        "- [Printable White-Label E-Invoice Audit Ledger Preview](https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html): Live Print-to-PDF batch compliance report sample.\n"
+        "- [Local CSV & Invoice Auditor Sandbox](https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html): Zero-upload browser CSV duplicate & formula-injection sandbox.\n\n"
         "## Companion Invoice, Tax & KYB Compliance Ecosystem\n\n"
-        "- [Local CSV & Invoice Instant Auditor Pro ($29/$79)](https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro): 100% offline Chrome side-panel auditor for bulk supplier CSV invoices, payouts, duplicates, and formula-injection anomalies.\n"
-        "- [JP & DE Freelance Tax & Invoice Tools](https://allengoldon.github.io/jp-de-freelance-tools/): Companion browser calculators for Japanese withholding tax, Denshi Chobo filenames, and German §19 UStG / MwSt.\n"
+        "- [EU XRechnung EN 16931 & Japan Qualified Invoice Kit ($39 Solo / $79 Team)](https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack): Batch Python 3.9+ CLI & EN/DE/JA white-label HTML/PDF dossiers.\n"
+        "- [Local CSV & Invoice Instant Auditor Pro ($29 Pro / $79 Team)](https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro): 100% offline Chrome side-panel auditor for bulk supplier CSV invoices, payouts, duplicates, and formula-injection anomalies.\n"
+        "- [JP & DE Freelance Tax & Invoice Tools](https://allengoldon.github.io/jp-de-freelance-tools/): Companion EN/JA/DE browser calculators (/de/ & /ja/) for Japanese withholding tax, Denshi Chobo filenames, and German §19 UStG / MwSt.\n"
         "- [OFAC Sanctions & Trade Compliance KYB Radar MCP](https://apify.com/devpulse_labs/ofac-sanctions-kyb-radar-mcp): Screen cross-border B2B counterparties against US Treasury OFAC SDN & Trade.gov Consolidated Screening Lists.\n"
-        "- [DevPulse All-Access B2B & MCP Bundle ($99/$149)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle): Complete source code across flagship B2B automation, DevSecOps KYB, GEO & MCP kits.\n"
+        "- [DevPulse All-Access B2B & MCP Bundle ($99 Solo / $149 Agency)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle): Complete source code across flagship B2B automation, DevSecOps KYB, GEO & MCP kits.\n"
     )
     write_text(dist / "llms.txt", llms_content)
 

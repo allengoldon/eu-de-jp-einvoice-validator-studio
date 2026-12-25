@@ -145,6 +145,13 @@ class TestEinvoiceValidatorStudio(unittest.TestCase):
             self.assertIn(hl, (dist / "de" / "index.html").read_text(encoding="utf-8"))
             self.assertIn(hl, (dist / "ja" / "index.html").read_text(encoding="utf-8"))
 
+        self.assertIn("https://allengoldon.github.io/guides/de-xrechnung-en16931-offline-validator.html", dist_index)
+        self.assertIn("https://allengoldon.github.io/guides/ja-invoice-t-number-offline-audit.html", dist_index)
+        self.assertIn("https://allengoldon.github.io/guides/de-xrechnung-en16931-offline-validator.html", llms_txt)
+        self.assertIn("https://allengoldon.github.io/guides/ja-invoice-t-number-offline-audit.html", llms_txt)
+        self.assertIn("https://allengoldon.github.io/jp-de-freelance-tools/de/", (dist / "de" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("https://allengoldon.github.io/jp-de-freelance-tools/ja/", (dist / "ja" / "index.html").read_text(encoding="utf-8"))
+
         html_files = sorted(dist.rglob("*.html"))
         self.assertEqual(len(html_files), 10)
         seen_titles: set[str] = set()
