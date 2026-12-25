@@ -137,7 +137,7 @@ class TestEinvoiceValidatorStudio(unittest.TestCase):
             self.assertIn(url, root_index, msg=f"Missing URL {url} in root index.html")
             self.assertIn(url, llms_txt, msg=f"Missing URL {url} in llms.txt")
 
-        for price in ("$19", "$39", "$99", "$149"):
+        for price in ("$29", "$39", "$79", "$99", "$149"):
             self.assertIn(price, dist_index, msg=f"Missing price {price} in dist/index.html")
 
         for hl in ('hreflang="en"', 'hreflang="de"', 'hreflang="ja"', 'hreflang="x-default"'):

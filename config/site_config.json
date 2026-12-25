@@ -13,11 +13,11 @@
   "featured_products": [
     {
       "id": "local-csv-invoice-auditor-pro",
-      "badge": "Chrome Pro · $19 / $39",
+      "badge": "Chrome Pro · $29 / $79",
       "title": "Local CSV & Invoice Instant Auditor Pro",
-      "description": "Audit bulk supplier CSV invoices, Shopify/Stripe payouts, VAT columns, duplicate rows, and formula-injection risks 100% offline in your browser side panel ($19 Personal / $39 Team launch tier).",
+      "description": "Audit bulk supplier CSV invoices, Shopify/Stripe payouts, VAT columns, duplicate rows, and formula-injection risks 100% offline in your browser side panel ($29 Pro / $79 Team 5-seat).",
       "url": "https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro",
-      "cta_label": "Get Invoice Auditor Pro ($19/$39) →",
+      "cta_label": "Get Invoice Auditor Pro ($29/$79) →",
       "rel": "sponsored noopener noreferrer"
     },
     {
@@ -44,7 +44,7 @@
       "id": "devpulse-all-access-bundle",
       "badge": "All-Access Bundle · $99 / $149",
       "title": "DevPulse All-Access B2B & MCP Bundle",
-      "description": "Unlock full zero-dependency source code for OpsGuard, DevSecOps & Vendor KYB Evidence Pack, MCP Starter Kit, AI GEO Agency Kit, and 10 live Apify MCP bridges.",
+      "description": "Unlock full zero-dependency source code for OpsGuard, DevSecOps & Vendor KYB Evidence Pack, MCP Starter Kit, AI GEO Agency Kit, and 23 live Apify MCP bridges.",
       "url": "https://havsoul.gumroad.com/l/devpulse-all-access-bundle",
       "cta_label": "Get All-Access Bundle ($99/$149) →",
       "rel": "sponsored noopener noreferrer"
@@ -62,9 +62,9 @@
       "id": "devpulse-tools-hub",
       "badge": "Ecosystem Portal",
       "title": "DevPulse Zero-Upload Tools Hub",
-      "description": "Explore all 14 free privacy-first web suites, 22 zero-clone MCP server repos, and local-only Chrome Manifest V3 extensions.",
+      "description": "Explore all 16 free privacy-first web suites, 24 zero-clone MCP server repos, and local-only Chrome Manifest V3 extensions.",
       "url": "https://allengoldon.github.io/devpulse-tools/",
-      "cta_label": "Browse All 14 Live Suites →",
+      "cta_label": "Browse All 16 Live Suites →",
       "rel": "noopener noreferrer"
     }
   ],

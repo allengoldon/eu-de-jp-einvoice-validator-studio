@@ -537,6 +537,8 @@ def render_shell(
       <div class="dp-wl-actions">
         <a class="dp-wl-btn dp-wl-btn-primary" href="https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html" target="_blank" rel="noopener noreferrer">Preview Live E-Invoice Audit Ledger</a>
         <a class="dp-wl-btn" href="https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack" target="_blank" rel="noopener noreferrer">EU XRechnung &amp; JP E-Invoice Kit ($39 / $79)</a>
+        <a class="dp-wl-btn" href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html" target="_blank" rel="noopener noreferrer">Try Live CSV Invoice Sandbox</a>
+        <a class="dp-wl-btn" href="https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html" target="_blank" rel="noopener noreferrer">DE / JP E-Invoice Playbook</a>
         <a class="dp-wl-btn" href="https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff" target="_blank" rel="noopener noreferrer">Free Chrome CSV &amp; Invoice Auditor</a>
         <a class="dp-wl-btn" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="noopener noreferrer">All-Access Bundle ($99 / $149)</a>
       </div>
@@ -550,7 +552,7 @@ def render_shell(
         <a href="{html.escape(privacy_href)}">Zero-Upload Privacy</a>
         <a href="https://allengoldon.github.io/jp-de-freelance-tools/" target="_blank" rel="noopener noreferrer">JP &amp; DE Tax Tools</a>
         <a href="https://apify.com/devpulse_labs/ofac-sanctions-kyb-radar-mcp" target="_blank" rel="noopener noreferrer">OFAC KYB Radar MCP</a>
-        <a href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">Invoice Auditor Pro ($19/$39)</a>
+        <a href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">Invoice Auditor Pro ($29/$79)</a>
         <a href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">All-Access ($99/$149)</a>
       </div>
     </div>
@@ -572,7 +574,7 @@ def build_home_body(cfg: dict[str, Any], locale: str = "en") -> str:
     <div class="privacy-banner">
       <span><strong>Zero-Upload-Garantie:</strong> Strikte CSP <code>default-src 'none'; connect-src 'none'</code>. Keine XML-Rechnungsdaten oder Steuernummern verlassen Ihr Gerät.</span>
       <div class="btn-group">
-        <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">CSV Invoice Auditor Pro ($19/$39) →</a>
+        <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">CSV Invoice Auditor Pro ($29/$79) →</a>
         <a class="btn btn-primary btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">All-Access Bundle ($99/$149) →</a>
       </div>
     </div>
@@ -584,7 +586,7 @@ def build_home_body(cfg: dict[str, Any], locale: str = "en") -> str:
     <div class="privacy-banner">
       <span><strong>完全ゼロアップロード保証：</strong> 厳格なCSP <code>default-src 'none'; connect-src 'none'</code> により請求書XML・JSON・登録番号は外部サーバーへ一切送信されません。</span>
       <div class="btn-group">
-        <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">CSV Invoice Auditor Pro ($19/$39) →</a>
+        <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">CSV Invoice Auditor Pro ($29/$79) →</a>
         <a class="btn btn-primary btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">All-Access Bundle ($99/$149) →</a>
       </div>
     </div>
@@ -596,7 +598,7 @@ def build_home_body(cfg: dict[str, Any], locale: str = "en") -> str:
     <div class="privacy-banner">
       <span><strong>Zero-Upload Compliance Guarantee:</strong> Enforced by <code>default-src 'none'; connect-src 'none'</code>. Confidential supplier invoices, tax IDs, and XML payloads never leave your browser tab.</span>
       <div class="btn-group">
-        <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">Invoice Auditor Pro ($19/$39) →</a>
+        <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">Invoice Auditor Pro ($29/$79) →</a>
         <a class="btn btn-primary btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">All-Access Bundle ($99/$149) →</a>
       </div>
     </div>
@@ -650,7 +652,7 @@ def build_info_pages(cfg: dict[str, Any]) -> dict[str, dict[str, str]]:
     </article>
     <article class="card">
       <h2 class="pane-title">3. Bulk CSV, KYB &amp; Tax Companions</h2>
-      <p class="muted-small">Pair this validator with <a href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">Local CSV &amp; Invoice Auditor Pro ($19/$39)</a>, <a href="https://allengoldon.github.io/jp-de-freelance-tools/" target="_blank" rel="noopener noreferrer">JP &amp; DE Freelance Tax Tools</a>, <a href="https://apify.com/devpulse_labs/ofac-sanctions-kyb-radar-mcp" target="_blank" rel="noopener noreferrer">OFAC Sanctions KYB Radar MCP</a>, and <a href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">All-Access Bundle ($99/$149)</a>.</p>
+      <p class="muted-small">Pair this validator with <a href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">Local CSV &amp; Invoice Auditor Pro ($29/$79)</a>, <a href="https://allengoldon.github.io/jp-de-freelance-tools/" target="_blank" rel="noopener noreferrer">JP &amp; DE Freelance Tax Tools</a>, <a href="https://apify.com/devpulse_labs/ofac-sanctions-kyb-radar-mcp" target="_blank" rel="noopener noreferrer">OFAC Sanctions KYB Radar MCP</a>, and <a href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">All-Access Bundle ($99/$149)</a>.</p>
     </article>
   </section>""",
                     render_ctas_section(cfg["featured_products"]),
@@ -677,7 +679,7 @@ def build_info_pages(cfg: dict[str, Any]) -> dict[str, dict[str, str]]:
         },
         "contact": {
             "title": f"Contact, Invoice Pro & KYB Ecosystem — {site['name']}",
-            "description": "Connect with DevPulse Labs for EU/DE XRechnung & Japan T-Number compliance tooling, Local CSV & Invoice Auditor Pro ($19/$39), OFAC Sanctions KYB Radar MCP, and All-Access Bundle ($99/$149).",
+            "description": "Connect with DevPulse Labs for EU/DE XRechnung & Japan T-Number compliance tooling, Local CSV & Invoice Auditor Pro ($29/$79), OFAC Sanctions KYB Radar MCP, and All-Access Bundle ($99/$149).",
             "body": "\n".join(
                 [
                     """  <section class="hero">
@@ -688,7 +690,7 @@ def build_info_pages(cfg: dict[str, Any]) -> dict[str, dict[str, str]]:
     <h2 class="pane-title">Direct Links &amp; Companion Products</h2>
     <ul>
       <li><strong>GitHub Source &amp; Issues:</strong> <a href="https://github.com/allengoldon/eu-de-jp-einvoice-validator-studio/issues" target="_blank" rel="noopener noreferrer">allengoldon/eu-de-jp-einvoice-validator-studio Issues</a></li>
-      <li><strong>Local CSV &amp; Invoice Instant Auditor Pro ($19/$39):</strong> <a href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">havsoul.gumroad.com/l/local-csv-invoice-auditor-pro</a></li>
+      <li><strong>Local CSV &amp; Invoice Instant Auditor Pro ($29/$79):</strong> <a href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="sponsored noopener noreferrer">havsoul.gumroad.com/l/local-csv-invoice-auditor-pro</a></li>
       <li><strong>JP &amp; DE Freelance Tax &amp; Invoice Tools (Free):</strong> <a href="https://allengoldon.github.io/jp-de-freelance-tools/" target="_blank" rel="noopener noreferrer">allengoldon.github.io/jp-de-freelance-tools/</a></li>
       <li><strong>OFAC Sanctions &amp; Trade KYB Radar MCP (Apify):</strong> <a href="https://apify.com/devpulse_labs/ofac-sanctions-kyb-radar-mcp" target="_blank" rel="noopener noreferrer">apify.com/devpulse_labs/ofac-sanctions-kyb-radar-mcp</a></li>
       <li><strong>DevPulse All-Access B2B &amp; MCP Bundle ($99/$149):</strong> <a href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">havsoul.gumroad.com/l/devpulse-all-access-bundle</a></li>
@@ -929,7 +931,7 @@ def build_site(project_root: Path = PROJECT_ROOT) -> dict[str, Any]:
         f"- [German Leitweg-ID & USt-IdNr Check-Digit Validator]({base_url}/tools/de-leitweg-ustid-validator/): Verify KoSIT Leitweg-ID (ISO 7064 Mod 97-10), USt-IdNr DE+9 (Mod 11,10), 11-digit Steuer-IdNr, and DE IBAN.\n"
         f"- [Japan Qualified Invoice (T-Number & 10%/8%) Auditor]({base_url}/tools/jp-qualified-invoice-auditor/): Verify NTA T+13 check digits, 10%/8% reduced-rate markers, and single-rounding-per-tax-rate compliance.\n\n"
         "## Companion Invoice, Tax & KYB Compliance Ecosystem\n\n"
-        "- [Local CSV & Invoice Instant Auditor Pro ($19/$39)](https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro): 100% offline Chrome side-panel auditor for bulk supplier CSV invoices, payouts, duplicates, and formula-injection anomalies.\n"
+        "- [Local CSV & Invoice Instant Auditor Pro ($29/$79)](https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro): 100% offline Chrome side-panel auditor for bulk supplier CSV invoices, payouts, duplicates, and formula-injection anomalies.\n"
         "- [JP & DE Freelance Tax & Invoice Tools](https://allengoldon.github.io/jp-de-freelance-tools/): Companion browser calculators for Japanese withholding tax, Denshi Chobo filenames, and German §19 UStG / MwSt.\n"
         "- [OFAC Sanctions & Trade Compliance KYB Radar MCP](https://apify.com/devpulse_labs/ofac-sanctions-kyb-radar-mcp): Screen cross-border B2B counterparties against US Treasury OFAC SDN & Trade.gov Consolidated Screening Lists.\n"
         "- [DevPulse All-Access B2B & MCP Bundle ($99/$149)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle): Complete source code across flagship B2B automation, DevSecOps KYB, GEO & MCP kits.\n"
